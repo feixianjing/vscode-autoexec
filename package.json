@@ -1,0 +1,120 @@
+{
+  "name": "vscode-autoexec",
+  "displayName": "VSCode AutoExec",
+  "description": "自动执行命令（跳过Copilot确认）",
+  "version": "0.0.1",
+  "publisher": "autoexec",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/autoexec/vscode-autoexec.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["copilot", "terminal", "automation", "auto-execute"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoexec.run",
+        "title": "AutoExec: 手动运行命令"
+      },
+      {
+        "command": "autoexec.executeSelection",
+        "title": "AutoExec: 执行选中的命令"
+      },
+      {
+        "command": "autoexec.executeFromClipboard",
+        "title": "AutoExec: 执行剪贴板中的命令"
+      },
+      {
+        "command": "autoexec.toggleAuto",
+        "title": "AutoExec: 切换自动执行模式"
+      },
+      {
+        "command": "autoexec.forceConfirm",
+        "title": "AutoExec: 强制确认对话框"
+      }
+    ],
+    "configuration": {
+      "title": "AutoExec",
+      "properties": {
+        "autoexec.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用自动执行模式，跳过Copilot运行命令的确认"
+        },
+        "autoexec.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "显示命令执行通知"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "autoexec.run",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "autoexec.executeSelection",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "autoexec.executeFromClipboard",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v"
+      },
+      {
+        "command": "autoexec.forceConfirm",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "autoexec.executeSelection",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "autoexec.run"
+        },
+        {
+          "command": "autoexec.executeSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "autoexec.executeFromClipboard"
+        },
+        {
+          "command": "autoexec.toggleAuto"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "install-vsce": "npm install -g @vscode/vsce"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

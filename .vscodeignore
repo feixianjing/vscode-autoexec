@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+out/test/**
+src/**
+tsconfig.json
+vsc-extension-quickstart.md
+**/.eslintrc.json
+**/*.map
+**/*.ts
+node_modules/**
+.gitignore
+.vscodeignore
+*.vsix
+.DS_Store
+*.log
