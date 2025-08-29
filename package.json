@@ -2,7 +2,7 @@
   "name": "vscode-autoexec",
   "displayName": "VSCode AutoExec",
   "description": "自动执行命令（跳过Copilot确认）",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "autoexec",
   "repository": {
     "type": "git",
@@ -11,8 +11,15 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["Other"],
-  "keywords": ["copilot", "terminal", "automation", "auto-execute"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "copilot",
+    "terminal",
+    "automation",
+    "auto-execute"
+  ],
   "activationEvents": [
     "onStartupFinished"
   ],
